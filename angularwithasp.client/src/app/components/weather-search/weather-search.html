@@ -1,0 +1,12 @@
+<form (submit)="$event.preventDefault(); search.emit(city.value.trim())">
+  <input
+    #city
+    type="search"
+    aria-label="City name"
+    placeholder="Search a city, e.g. Pune"
+    required
+    minlength="2"
+    maxlength="80"
+  />
+  <button [disabled]="busy">Search</button>
+</form>

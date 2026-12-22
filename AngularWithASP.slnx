@@ -1,0 +1,1 @@
+<Solution><Project Path="AngularWithASP.Server/AngularWithASP.Server.csproj" /><Project Path="angularwithasp.client/angularwithasp.client.esproj">  <Build />  <Deploy /></Project></Solution>

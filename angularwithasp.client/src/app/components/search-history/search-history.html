@@ -1,0 +1,14 @@
+<section>
+  <h2>Recent searches</h2>
+  @for(item of items;track item.id){
+  <div class="row">
+    <button class="link" (click)="selectCity.emit(item.city)">
+      {{item.city}}
+    </button>
+    <small>{{item.searchedAt | date:'d MMM, HH:mm'}}</small>
+    <button (click)="clear.emit(item.id)">Delete</button>
+  </div>
+  }@empty {
+  <p>Your last 20 searches will appear here.</p>
+  } @if(items.length){<button (click)="clearAll()">Clear all</button>}
+</section>

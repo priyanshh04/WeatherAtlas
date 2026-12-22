@@ -1,0 +1,14 @@
+<section>
+  <h2>Favourite cities</h2>
+  @for(item of items;track item.id){
+  <div class="row">
+    <button class="link" (click)="selectCity.emit(item.city)">
+      {{item.label}}
+    </button>
+    <button (click)="edit(item)">Rename</button>
+    <button (click)="remove.emit(item.id)">Remove</button>
+  </div>
+  }@empty {
+  <p>Save a city to find it here.</p>
+  }
+</section>

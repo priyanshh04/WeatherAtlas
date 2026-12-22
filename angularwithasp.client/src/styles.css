@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #edf3f5;
+  color: #15354a;
+  font:
+    16px/1.5 "Segoe UI",
+    sans-serif;
+}
+main {
+  width: min(1160px, 94%);
+  margin: 24px auto;
+}
+header,
+form,
+.row,
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  color: #114966;
+}
+form {
+  margin: 14px 0 22px;
+}
+input,
+button {
+  font: inherit;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 12px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ccdce0;
+}
+button {
+  background: #09645f;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  background: #16465a;
+  color: white;
+}
+button:disabled {
+  opacity: 0.6;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 20px;
+}
+.layout > * {
+  min-width: 0;
+}
+section {
+  padding: 22px;
+  background: white;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  overflow: auto;
+  box-shadow: 0 3px 9px #132f4a08;
+}
+.sky {
+  background:
+    radial-gradient(circle at 88% 30%, #ffd684 0 7%, transparent 7.3%),
+    linear-gradient(140deg, #133b64, #167a88);
+  color: white;
+  padding: 32px;
+}
+.sky h1 {
+  max-width: 75%;
+  font-size: clamp(22px, 3vw, 35px);
+  line-height: 1.2;
+}
+.sky strong {
+  font-size: 44px;
+  margin-right: 12px;
+}
+.sky button {
+  background: #fff;
+  color: #133b64;
+}
+.sky button:hover {
+  background: #c7f4ed;
+}
+.stats {
+  align-items: stretch;
+}
+.stats section {
+  flex: 1;
+  font-size: 14px;
+  padding: 16px;
+}
+b {
+  display: block;
+  font-size: 24px;
+  color: #09645f;
+}
+h2 {
+  font-size: 20px;
+  margin: 5px 0 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+td,
+th,
+.row {
+  border-bottom: 1px solid #e4ecef;
+  padding: 12px 5px;
+}
+.row {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+aside button {
+  padding: 6px 9px;
+  font-size: 14px;
+}
+.link {
+  margin-right: auto;
+  color: #14516a;
+  background: #edf6fa;
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  background: #fff0cc;
+  color: #753710;
+  padding: 14px;
+}
+footer {
+  font-size: 14px;
+  color: #405969;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .stats {
+    flex-wrap: wrap;
+  }
+  .sky {
+    padding: 20px;
+  }
+  table {
+    font-size: 14px;
+  }
+  header small {
+    display: none;
+  }
+}

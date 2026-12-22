@@ -1,0 +1,11 @@
+<section class="sky">
+  <small
+    >CURRENT CONDITIONS · {{report.localTime.replace('T',' ')}} ·
+    {{report.zone}}</small
+  >
+  <h1>{{report.location}}</h1>
+  <strong>{{report.temperature}}°C</strong> {{condition(report.code)}}
+  <p>Humidity {{report.humidity}}% &nbsp; / &nbsp; Wind {{report.wind}} km/h</p>
+  <button (click)="save.emit()">☆ Save city</button>
+  <button (click)="refresh.emit()">Refresh</button>
+</section>

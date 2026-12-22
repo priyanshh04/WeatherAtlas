@@ -1,0 +1,47 @@
+<main>
+  <header>
+    <h2>◒ Weather Atlas</h2>
+    <small>LOCAL DASHBOARD</small>
+  </header>
+  <app-weather-search [busy]="busy()" (search)="load($event)" />
+  @if(message()){
+  <p role="alert">{{message()}}</p>
+  } @if(busy()){
+  <p role="status">Checking conditions…</p>
+  }
+  <div class="layout">
+    <div>
+      @if(report();as r){ @if(r.cached){
+      <p role="alert">
+        Offline snapshot saved {{r.fetchedAt | date:'medium'}}. Conditions may
+        have changed.
+      </p>
+      }
+      <app-current-weather
+        [report]="r"
+        (save)="save(r.city)"
+        (refresh)="load(r.city,false)"
+      />
+      <app-weather-summary [days]="r.days" />
+      <app-weather-forecast [days]="r.days" />
+      }
+    </div>
+    <aside>
+      <app-favourite-cities
+        [items]="items()"
+        (selectCity)="load($event)"
+        (remove)="remove($event)"
+        (rename)="rename($event)"
+      />
+      <app-search-history
+        [items]="recent()"
+        (selectCity)="load($event)"
+        (clear)="clear($event)"
+      />
+    </aside>
+  </div>
+  <footer>
+    Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · Locations
+    by GeoNames · Refreshes every 15 minutes while visible
+  </footer>
+</main>

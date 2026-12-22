@@ -1,0 +1,23 @@
+<section>
+  <h2>Five-day forecast</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Conditions</th>
+        <th>High</th>
+        <th>Low</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(day of days;track day.date){
+      <tr>
+        <td>{{day.date | date:'EEE, d MMM'}}</td>
+        <td>{{condition(day.code)}}</td>
+        <td>{{day.high}}°C</td>
+        <td>{{day.low}}°C</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</section>
